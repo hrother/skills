@@ -66,6 +66,12 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
+### 6. Offer the handoff
+
+Skip this step unless the tracker is GitHub, the repo is an AlternaSA repo under `D:\GitHub`, and `HERDR_ENV` is `1`.
+
+List the frontier tickets. Ask the user which of them to start now. For each ticket they pick, call the Skill tool with "start-issue", passing the repo name and the issue number.
+
 <local-ticket-template>
 
 # <NN>: <Ticket title>

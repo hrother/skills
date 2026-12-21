@@ -9,6 +9,21 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
+## Before writing: squash check
+
+Count the commits the PR will carry: `git rev-list --count <default-branch>..HEAD`.
+
+With a single commit, go straight to the template. With more than one, list them (`git log --oneline <default-branch>..HEAD`) and ask the user whether to squash them into one commit first. Skip the question when the branch belongs to a `gh stack` stack.
+
+If the user says yes:
+
+1. Stop if the working tree has uncommitted changes; a squash would fold them in.
+2. `git reset --soft $(git merge-base <default-branch> HEAD)`, then commit once.
+3. Write the commit message per the repo's commit conventions. Keep every issue reference (`Closes #<N>`, `Fixes #<N>`) from the squashed commits.
+4. If the branch was already pushed, tell the user that the squash needs `git push --force-with-lease` and wait for their go-ahead before pushing.
+
+## PR body
+
 Use this template for writing the PR body:
 
 ```markdown
