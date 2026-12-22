@@ -1,0 +1,27 @@
+- name: needs-triage
+  color: FBCA04
+  description: Maintainer needs to evaluate this issue
+- name: needs-info
+  color: D4C5F9
+  description: Waiting on reporter for more information
+- name: ready-for-agent
+  color: 0E8A16
+  description: Fully specified, ready for an AFK agent
+- name: ready-for-human
+  color: 1D76DB
+  description: Requires human implementation
+- name: wayfinder:map
+  color: 5319E7
+  description: "Wayfinder map: the issue that holds an effort's tickets"
+- name: wayfinder:research
+  color: C5DEF5
+  description: "Wayfinder ticket: research a question"
+- name: wayfinder:grilling
+  color: C5DEF5
+  description: "Wayfinder ticket: resolve a question by grilling"
+- name: wayfinder:prototype
+  color: C5DEF5
+  description: "Wayfinder ticket: build a prototype to answer a question"
+- name: wayfinder:task
+  color: C5DEF5
+  description: "Wayfinder ticket: do a piece of work"

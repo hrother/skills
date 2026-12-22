@@ -42,6 +42,7 @@ Lead each section with the recommended answer so the user can accept it in a wor
 Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
 
 - **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
+- **GitHub with Alterna conventions**: GitHub Issues with the emoji titles, issue types, `Alterna Roadmap` project and `.github/labels.yml` label rule of the AlternaSA organisation. Propose this instead of plain GitHub when the remote's owner is `AlternaSA`.
 - **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
 - **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
 - **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
@@ -107,9 +108,16 @@ Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.
 
 When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
 
+**With Alterna conventions, never run `gh label create`.** `label-sync.yml` provisions the labels from `.github/labels.yml`, so add them there instead:
+
+1. Read `.github/labels.yml`. If the file is missing, stop and ask the user where the repo keeps its labels.
+2. Append each entry of [labels-alterna.yml](./labels-alterna.yml) whose `name` the file lacks: the four triage labels only when Section B ran, the five `wayfinder:` labels always. `wontfix` is already an Alterna label. If the user overrode a triage label name in Section B, use their name.
+3. Tell the user that each label exists on GitHub only after this change reaches `main`, and that a skill which applies a label fails until then.
+
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
 - [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker
+- [issue-tracker-alterna.md](./issue-tracker-alterna.md): GitHub issue tracker with Alterna conventions; replace `<repo>` with the repo name
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
 - [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
